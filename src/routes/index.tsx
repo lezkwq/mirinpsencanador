@@ -22,10 +22,11 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { business, navigation } from "@/lib/business";
-import heroAsset from "@/assets/plumbing.webp.asset.json";
-import detailAsset from "@/assets/bathroom.webp.asset.json";
-import logoAsset from "@/assets/mirin-logo.webp.asset.json";
-import brandAsset from "@/assets/mirin-brand.png.asset.json";
+
+const heroImage = "/images/plumbing.webp";
+const detailImage = "/images/bathroom.webp";
+const logoImage = "/images/mirin-logo.webp";
+const brandImage = "/images/mirin-brand.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,17 +47,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:image",
-        content: new URL(
-          brandAsset.url,
-          "https://id-preview--a82789a3-b139-4a17-bb3e-b082dcfca8a2.lovable.app",
-        ).href,
+        content: brandImage,
       },
       {
         name: "twitter:image",
-        content: new URL(
-          brandAsset.url,
-          "https://id-preview--a82789a3-b139-4a17-bb3e-b082dcfca8a2.lovable.app",
-        ).href,
+        content: brandImage,
       },
     ],
     scripts: [
@@ -88,7 +83,7 @@ function Brand() {
     <a href="#inicio" className="brand" aria-label="Mirin Ps Encanador — início">
       <img
         className="brand-logo"
-        src={logoAsset.url}
+        src={logoImage}
         alt="Mirin Ps Encanador"
         width="690"
         height="290"
@@ -202,8 +197,8 @@ function Index() {
         <section id="inicio" className="hero">
           <img
             className="hero-photo"
-            src={heroAsset.url}
-            alt="Mãos realizando um reparo em tubulação de uma pia"
+            src={heroImage}
+            alt="Imagem ilustrativa de um reparo hidráulico sob uma pia"
             width="1672"
             height="941"
             fetchPriority="high"
@@ -292,8 +287,8 @@ function Index() {
             </div>
             <div className="highlight-image">
               <img
-                src={detailAsset.url}
-                alt="Torneira e pia de banheiro"
+                src={detailImage}
+                alt="Imagem ilustrativa de uma pia com torneira"
                 width="1536"
                 height="1024"
                 loading="lazy"
@@ -309,8 +304,8 @@ function Index() {
             </div>
             <div className="highlight-image">
               <img
-                src={heroAsset.url}
-                alt="Ferramenta utilizada em tubulação de pia"
+                src={heroImage}
+                alt="Imagem ilustrativa de uma ferramenta em uma tubulação de pia"
                 width="1672"
                 height="941"
                 loading="lazy"
@@ -357,8 +352,8 @@ function Index() {
             <div>
               <img
                 className="about-photo"
-                src={detailAsset.url}
-                alt="Ambiente de banheiro com instalações hidráulicas"
+                src={detailImage}
+                alt="Imagem ilustrativa de uma pia e instalações hidráulicas"
                 width="1536"
                 height="1024"
                 loading="lazy"
