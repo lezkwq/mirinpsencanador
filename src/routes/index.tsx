@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  ArrowUpRight,
-  ArrowRight,
   Menu,
   Droplets,
   Wrench,
@@ -13,7 +11,6 @@ import {
   Quote,
   ShieldCheck,
   CheckCheck,
-  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +24,8 @@ import {
 import { business, navigation } from "@/lib/business";
 import heroAsset from "@/assets/plumbing.webp.asset.json";
 import detailAsset from "@/assets/bathroom.webp.asset.json";
+import logoAsset from "@/assets/mirin-logo.webp.asset.json";
+import brandAsset from "@/assets/mirin-brand.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,6 +44,20 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:image",
+        content: new URL(
+          brandAsset.url,
+          "https://id-preview--a82789a3-b139-4a17-bb3e-b082dcfca8a2.lovable.app",
+        ).href,
+      },
+      {
+        name: "twitter:image",
+        content: new URL(
+          brandAsset.url,
+          "https://id-preview--a82789a3-b139-4a17-bb3e-b082dcfca8a2.lovable.app",
+        ).href,
+      },
     ],
     scripts: [
       {
@@ -73,10 +86,13 @@ export const Route = createFileRoute("/")({
 function Brand() {
   return (
     <a href="#inicio" className="brand" aria-label="Mirin Ps Encanador — início">
-      <Droplets className="brand-symbol" strokeWidth={1.7} />
-      <div className="brand-name">
-        Mirin Ps<span>Encanador</span>
-      </div>
+      <img
+        className="brand-logo"
+        src={logoAsset.url}
+        alt="Mirin Ps Encanador"
+        width="690"
+        height="290"
+      />
     </a>
   );
 }
@@ -85,21 +101,6 @@ function ContactButton({ children = "Solicitar atendimento" }: { children?: Reac
     <Button variant="brand" asChild>
       <a href={business.whatsapp} target="_blank" rel="noopener noreferrer">
         {children}
-        <ArrowUpRight />
-      </a>
-    </Button>
-  );
-}
-function CircleLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Button variant="circle" asChild>
-      <a
-        href={href}
-        aria-label={label}
-        title={label}
-        {...(href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        <ArrowUpRight />
       </a>
     </Button>
   );
@@ -202,7 +203,7 @@ function Index() {
           <img
             className="hero-photo"
             src={heroAsset.url}
-            alt="Imagem ilustrativa de mãos realizando um reparo em tubulação de uma pia"
+            alt="Mãos realizando um reparo em tubulação de uma pia"
             width="1672"
             height="941"
             fetchPriority="high"
@@ -224,10 +225,7 @@ function Index() {
               <div className="hero-actions">
                 <ContactButton />
                 <Button variant="hero" asChild>
-                  <a href="#servicos">
-                    Conhecer os serviços
-                    <ArrowRight />
-                  </a>
+                  <a href="#servicos">Conhecer os serviços</a>
                 </Button>
               </div>
               <a
@@ -246,21 +244,12 @@ function Index() {
               </a>
             </div>
             <aside className="hero-aside">
-              <div className="hero-feature">
-                <img
-                  src={detailAsset.url}
-                  alt="Imagem ilustrativa de torneira e cuba em um banheiro"
-                  width="1536"
-                  height="1024"
-                />
-                <div className="feature-caption">
-                  <div>
-                    <h3>Cuidado que faz diferença</h3>
-                    <p>Encanamento e reparos hidráulicos</p>
-                  </div>
-                  <CircleLink href="#sobre" label="Conhecer a Mirin Ps Encanador" />
-                </div>
-              </div>
+              <a className="hero-callout care-callout" href="#sobre">
+                <ShieldCheck size={22} />
+                <h3>Cuidado que faz diferença.</h3>
+                <p>Encanamento e reparos hidráulicos</p>
+                <span className="underlink">Conheça a Mirin Ps Encanador</span>
+              </a>
               <a
                 className="hero-callout"
                 href={business.whatsapp}
@@ -272,14 +261,10 @@ function Index() {
                   O primeiro passo
                   <br />é uma boa conversa.
                 </h3>
-                <span className="underlink">
-                  Conte o que você precisa
-                  <ArrowUpRight size={14} />
-                </span>
+                <span className="underlink">Conte o que você precisa</span>
               </a>
             </aside>
           </div>
-          <span className="photo-note">Fotografias ilustrativas do segmento</span>
         </section>
         <section className="wrap stats" aria-label="Informações públicas">
           <div className="stat">
@@ -304,12 +289,11 @@ function Index() {
                 <h3>Serviços de encanamento</h3>
                 <p>Atenção à sua necessidade.</p>
               </div>
-              <CircleLink href={business.whatsapp} label="Consultar serviços de encanamento" />
             </div>
             <div className="highlight-image">
               <img
                 src={detailAsset.url}
-                alt="Torneira e pia, imagem ilustrativa de encanamento"
+                alt="Torneira e pia de banheiro"
                 width="1536"
                 height="1024"
                 loading="lazy"
@@ -322,12 +306,11 @@ function Index() {
                 <h3>Reparos hidráulicos</h3>
                 <p>Cuidado com cada detalhe.</p>
               </div>
-              <CircleLink href={business.whatsapp} label="Consultar reparos hidráulicos" />
             </div>
             <div className="highlight-image">
               <img
                 src={heroAsset.url}
-                alt="Ferramenta utilizada em tubulação, imagem ilustrativa de reparos"
+                alt="Ferramenta utilizada em tubulação de pia"
                 width="1672"
                 height="941"
                 loading="lazy"
@@ -349,7 +332,6 @@ function Index() {
               rel="noopener noreferrer"
             >
               Vamos conversar
-              <ArrowUpRight size={16} />
             </a>
           </article>
         </div>
@@ -376,12 +358,11 @@ function Index() {
               <img
                 className="about-photo"
                 src={detailAsset.url}
-                alt="Ambiente de banheiro com instalações hidráulicas, fotografia ilustrativa"
+                alt="Ambiente de banheiro com instalações hidráulicas"
                 width="1536"
                 height="1024"
                 loading="lazy"
               />
-              <p className="image-caption">Imagem ilustrativa de instalações hidráulicas.</p>
             </div>
             <div className="values">
               {[
@@ -457,7 +438,6 @@ function Index() {
                     rel="noopener noreferrer"
                   >
                     Consultar atendimento
-                    <ArrowUpRight size={16} />
                   </a>
                 </article>
               ))}
@@ -515,7 +495,6 @@ function Index() {
                   rel="noopener noreferrer"
                 >
                   Ver todas as avaliações no Google
-                  <ArrowUpRight size={16} />
                 </a>
               </div>
             </div>
@@ -604,7 +583,6 @@ function Index() {
                 rel="noopener noreferrer"
               >
                 <span>Abrir rota no Google Maps</span>
-                <ArrowUpRight size={20} />
               </a>
             </div>
           </div>
@@ -630,11 +608,11 @@ function Index() {
               <a href={business.telephone}>{business.phone}</a>
               <br />
               <a href={business.whatsapp} target="_blank" rel="noopener noreferrer">
-                Fale pelo WhatsApp ↗
+                Fale pelo WhatsApp
               </a>
               <p>{business.address}</p>
               <a href={business.maps} target="_blank" rel="noopener noreferrer">
-                Ver no Google Maps ↗
+                Ver no Google Maps
               </a>
             </div>
           </div>
@@ -642,7 +620,6 @@ function Index() {
             <span>© 2026 Mirin Ps Encanador. Todos os direitos reservados.</span>
             <a href="#inicio" className="flex items-center gap-2">
               Voltar ao início
-              <ChevronDown size={12} className="rotate-180" />
             </a>
           </div>
         </div>

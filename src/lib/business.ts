@@ -8,7 +8,7 @@ export const business = {
       "Olá, encontrei o site da Mirin Ps Encanador e gostaria de consultar um atendimento.",
     ),
   address: "R. Jardim Germânico, 864 - Itoupavazinha, Blumenau - SC, 89066-321",
-  maps: "https://www.google.com/maps/search/?api=1&query=Mirin+Ps+Encanador&query_place_id=ChIJU8fp0BI-5wsRO4dx_ISHejU",
+  maps: "https://www.google.com/maps/search/?api=1&query=Mirin+Ps+Encanador&query_place_id=ChIJU8fp0BI-5wsRO4dx_ISHejU&",
   rating: 4.9,
   reviewCount: 44,
 };

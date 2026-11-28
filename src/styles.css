@@ -137,24 +137,11 @@ h3 {
   gap: 11px;
   width: fit-content;
 }
-.brand-symbol {
-  color: var(--accent);
-  width: 31px;
-  height: 37px;
-}
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 600;
-  line-height: 1;
-}
-.brand-name span {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-top: 6px;
-  text-transform: uppercase;
+.brand-logo {
+  width: 164px;
+  height: 69px;
+  object-fit: contain;
+  border-radius: 2px;
 }
 .desktop-nav {
   display: flex;
@@ -337,31 +324,6 @@ h3 {
   flex-direction: column;
   gap: 15px;
 }
-.hero-feature {
-  background: var(--background);
-  color: var(--foreground);
-  padding: 10px;
-}
-.hero-feature img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-.feature-caption {
-  padding: 16px 6px 9px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-.feature-caption h3 {
-  font-size: 24px;
-}
-.feature-caption p {
-  font-size: 9px;
-  color: var(--muted-foreground);
-  margin-top: 5px;
-}
 .hero-callout {
   background: var(--accent);
   color: var(--accent-foreground);
@@ -381,14 +343,6 @@ h3 {
 }
 .hero-copy {
   animation: enter 0.8s ease-out both;
-}
-.photo-note {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  z-index: 2;
-  font-size: 8px;
-  color: color-mix(in oklab, var(--background) 70%, transparent);
 }
 .stats {
   display: grid;
@@ -411,7 +365,7 @@ h3 {
 .stat strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 47px;
+  font-size: 58px;
   line-height: 1.1;
   font-weight: 500;
 }
@@ -535,18 +489,13 @@ h2 {
   height: 390px;
   object-fit: cover;
 }
-.image-caption {
-  font-size: 9px;
-  color: var(--muted-foreground);
-  margin-top: 10px;
-}
 .values {
   display: flex;
   flex-direction: column;
 }
 .value {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) 30px;
+  grid-template-columns: 26px minmax(0, 1fr) 48px;
   gap: 14px;
   padding: 24px 0;
   border-bottom: 1px solid var(--border);
@@ -572,8 +521,8 @@ h2 {
 .value .number {
   font-family: var(--font-display);
   color: var(--muted-foreground);
-  font-size: 17px;
-  padding-top: 8px;
+  font-size: 32px;
+  padding-top: 4px;
 }
 .services {
   background: var(--muted);
@@ -626,13 +575,13 @@ h2 {
 }
 .step {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 15px;
 }
 .step-number {
   font-family: var(--font-display);
   color: var(--primary);
-  font-size: 30px;
+  font-size: 42px;
 }
 .step h4 {
   font-size: 12px;
@@ -914,9 +863,6 @@ h2 {
   .desktop-nav {
     gap: 18px;
   }
-  .hero-feature img {
-    height: 160px;
-  }
   .section-heading {
     grid-template-columns: 210px minmax(0, 1fr);
     gap: 25px;
@@ -951,9 +897,6 @@ h2 {
   }
   .desktop-nav {
     display: none;
-  }
-  .brand-name {
-    font-size: 23px;
   }
   .hero {
     height: auto;
@@ -1002,24 +945,6 @@ h2 {
     padding-top: 0;
     gap: 12px;
   }
-  .hero-feature {
-    padding: 7px;
-  }
-  .hero-feature img {
-    height: 119px;
-  }
-  .feature-caption {
-    padding: 11px 4px 5px;
-  }
-  .feature-caption h3 {
-    font-size: 20px;
-  }
-  .feature-caption .circle-button {
-    display: none;
-  }
-  .feature-caption p {
-    font-size: 8px;
-  }
   .hero-callout {
     padding: 17px;
   }
@@ -1037,7 +962,7 @@ h2 {
     padding: 32px 0;
   }
   .stat strong {
-    font-size: 35px;
+    font-size: 43px;
   }
   .stat span {
     font-size: 8px;
@@ -1162,9 +1087,6 @@ h2 {
     gap: 15px;
     flex-direction: column;
   }
-  .photo-note {
-    font-size: 7px;
-  }
 }
 @media (max-width: 370px) {
   .hero h1 {
@@ -1252,7 +1174,42 @@ h2 {
   .hero-callout h3 {
     font-size: 24px;
   }
-  .hero-feature img {
-    height: 105px;
+}
+
+.care-callout {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.care-callout p {
+  font-size: 11px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.care-callout .underlink {
+  font-size: 10px;
+}
+@media (max-width: 760px) {
+  .brand-logo {
+    width: 142px;
+    height: 60px;
+  }
+  .care-callout {
+    min-height: 225px;
+  }
+  .care-callout p {
+    font-size: 10px;
+  }
+  .care-callout .underlink {
+    font-size: 9px;
+  }
+  .stat strong {
+    font-size: 43px;
+  }
+  .stat:last-child strong {
+    font-size: 34px;
   }
 }
