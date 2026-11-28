@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep confirmed business data and contact destinations in a shared browser-safe module, so all sections use identical facts.
+- Render the institutional website at the index route with anchor navigation, because the requested experience is one continuous page.
+- Use generated illustrative media through CDN asset pointers, never attribute those images to real company work.
